@@ -1,0 +1,50 @@
+{
+  "api_version": "agent-pbx.agent-plugin/v1",
+  "plugin_id": "agent-pbx.apbx",
+  "display": {
+    "name": "Apbx",
+    "badge": "APBX",
+    "accent": "#63DABD"
+  },
+  "requested_capabilities": [],
+  "config_schema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  },
+  "managed_agent": {
+    "api_version": "agent-pbx.managed-plugin-agent/v1",
+    "namespace": "apbx",
+    "workspace_kind": "owner-local",
+    "capabilities": [
+      "scoped_messaging",
+      "campaign_handoff",
+      "project_workspace"
+    ],
+    "commands": [
+      {
+        "name": "status",
+        "view": "status",
+        "description": "Review the Apbx seat"
+      },
+      {
+        "name": "acceptance",
+        "view": "acceptance",
+        "description": "Review campaign checkpoints and evidence"
+      }
+    ]
+  },
+  "help": {
+    "summary": "Apbx is a configurable project coordination agent with the default persona AGENT-Z3R0. It helps turn multi-project work into reviewed campaigns, handoffs and acceptance criteria.",
+    "examples": [
+      {
+        "prompt": "Draft a campaign for the two selected projects with an acceptance criterion per checkpoint.",
+        "description": "Review the campaign and assignments before dispatch."
+      },
+      {
+        "prompt": "Request a workspace for the selected project and explain what you need it for.",
+        "description": "Workspace and messaging access follow the owner's project grants."
+      }
+    ]
+  }
+}
